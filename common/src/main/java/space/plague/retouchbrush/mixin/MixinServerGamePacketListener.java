@@ -8,6 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.painting.Painting;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.GameType;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -83,7 +84,7 @@ public class MixinServerGamePacketListener {
         LAST_INTERACTION_TICK.put(playerUUID, currentTick);
 
         if (!player.isCreative() && config.isEnableUseDamage()) {
-            player.swing(hand, true);
+            player.swing(hand, SwingAnimation.DEFAULT, true);
             if (hand == InteractionHand.MAIN_HAND) {
                 player.getItemInHand(hand).hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
             }

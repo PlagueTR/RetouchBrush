@@ -54,6 +54,7 @@ It works with mods and resource packs that add more vanilla paintings.
 
 | Minecraft |  Fabric  |   Quilt   |   Forge   | NeoForge  |
 |:---------:|:--------:|:---------:|:---------:|:---------:|
+| **26.3**  | ✅(1.0.3) | ✅(1.0.3)⁶ |     ❌     | ✅(1.0.3)  |
 | **26.2**  | ✅(1.0.3) | ✅(1.0.3)⁵ |     ❌     | ✅(1.0.3)  |
 |  26.1.2   | ✅(1.0.3) | ✅(1.0.3)⁴ |     ❌     | ✅(1.0.3)  |
 |  26.1.1   | ✅(1.0.3) | ✅(1.0.3)⁴ |     ❌     | ✅(1.0.3)  |
@@ -87,6 +88,7 @@ Notes:
 - ³: **1.21.11 [Quilt]** users should use Quilt 0.29.3-beta.1 or above since mod menu now requires Fabric 0.17.3
 - ⁴: **From 26.1 to 26.1.2 [Quilt]** users should use Quilt 0.30.0-beta.4 or above since mod menu now requires Fabric 0.18.4
 - ⁵: **From 26.2 [Quilt]** users should use Quilt 0.30.0-beta.8 or above for mod menu to work
+- ⁶: **From 26.3 [Quilt]** users should use Quilt 0.30.2-beta.1 or above for the mod to work
 
 [Fabric]: https://fabricmc.net
 [Quilt]: https://quiltmc.org
