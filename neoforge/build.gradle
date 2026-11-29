@@ -1,187 +1,21 @@
-buildscript {
-    repositories {
-        mavenCentral()
-    }
-    dependencies {
-        classpath 'org.commonmark:commonmark:0.29.0'
-        classpath 'org.commonmark:commonmark-ext-gfm-tables:0.29.0'
-        classpath 'org.commonmark:commonmark-ext-gfm-strikethrough:0.29.0'
-        classpath 'org.commonmark:commonmark-ext-gfm-alerts:0.29.0'
-    }
-}
-
-plugins {
-    id 'com.modrinth.minotaur'
-    id 'net.darkhax.curseforgegradle'
-}
-
-architectury {
-    platformSetupLoomIde()
-    neoForge()
-}
-
-loom {
-    accessWidenerPath = project(":common").loom.accessWidenerPath
-}
-
-configurations {
-    common
-    shadowCommon
-
-    compileClasspath.extendsFrom common
-    runtimeClasspath.extendsFrom common
-    developmentNeoForge.extendsFrom common
-}
-
-repositories {
-    maven { url = 'https://maven.neoforged.net/releases' }
-}
+def legacyMetadata = rootProject.neoforge_version ==~ /^20\.[234]\..*/
 
 dependencies {
-    neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
+    neoForge "net.neoforged:neoforge:${rootProject.neoforge_version}"
 
-    //modImplementation "dev.architectury:architectury-neoforge:$rootProject.architectury_api_version"
-
-    implementation("me.shedaniel.cloth:cloth-config-neoforge:${rootProject.common_cloth_config_version}")
-
-    common(project(path: ':common')) { transitive = false }
-    shadowCommon(project(path: ':common', configuration: "transformProductionNeoForge")) { transitive = false }
-}
-
-def convertAW2AT = tasks.register("convertAW2AT") {
-    group = "build"
-
-    def inputAW = project(":common").file("src/main/resources/plaguesretouchbrush.accesswidener")
-    def outputDir = project.layout.buildDirectory.dir("generated/aw2at").get().asFile
-    def outputAT = new File(outputDir, "META-INF/accesstransformer.cfg")
-
-    inputs.file(inputAW)
-    outputs.dir(outputDir)
-
-    doLast {
-        if (!inputAW.exists()) {
-            return
-        }
-
-        outputAT.parentFile.mkdirs()
-        def atLines = ["# Do not edit manually, automatically generated from access widener"]
-
-        inputAW.eachLine { line ->
-            line = line.trim()
-            if (line.isEmpty() || line.startsWith('#') || line.startsWith('accessWidener')) {
-                return
-            }
-
-            def parts = line.split(/\s+/)
-            if (parts.length < 3) return
-
-            def type = parts[0]       // accessible, extendable, mutable
-            def target = parts[1]     // class, method, field
-            def className = parts[2].replace('/', '.') // Convert package separators
-
-            def modifier = "public"
-            if (type == "mutable") {
-                modifier = "public-f" // Removes final
-            }
-
-            if (target == "class") {
-                atLines << "${modifier} ${className}"
-            } else if (target == "field" && parts.length >= 4) {
-                def fieldName = parts[3]
-                atLines << "${modifier} ${className} ${fieldName}"
-            } else if (target == "method" && parts.length >= 5) {
-                def methodName = parts[3]
-                def methodDescriptor = parts[4]
-                atLines << "${modifier} ${className} ${methodName}${methodDescriptor}"
-            }
-        }
-
-        outputAT.text = atLines.join("\n") + "\n"
+    def clothConfigVersion = rootProject.dependencyVersion('neoforge', 'cloth_config_version')
+    if (clothConfigVersion) {
+        "${rootProject.modConfiguration}" "me.shedaniel.cloth:cloth-config-neoforge:${clothConfigVersion}"
     }
 }
 
 processResources {
-    from(convertAW2AT)
-
-    inputs.property 'neoforge_loader_version', rootProject.neoforge_loader_version
-    inputs.property 'mod_license', rootProject.mod_license
-    inputs.property 'mod_version', rootProject.mod_version
-    inputs.property 'mod_name', rootProject.mod_name
-    inputs.property 'mod_author', rootProject.mod_author
-    inputs.property 'mod_desc', rootProject.mod_description
-    inputs.property 'minecraft_version', rootProject.minecraft_version
-
-    filesMatching('META-INF/neoforge.mods.toml') {
-        expand([
-                'neoforge_loader_version': inputs.properties.neoforge_loader_version,
-                'mod_license': inputs.properties.mod_license,
-                'mod_version': inputs.properties.mod_version,
-                'mod_name': inputs.properties.mod_name,
-                'mod_author': inputs.properties.mod_author,
-                'mod_desc': inputs.properties.mod_desc,
-                'minecraft_version': inputs.properties.minecraft_version,
-        ])
-    }
+    exclude(legacyMetadata ? 'META-INF/neoforge.mods.toml' : 'META-INF/mods.toml')
 }
 
-jar {
-    archiveClassifier = "raw"
-}
-
-java {
-    withSourcesJar()
-}
-
-shadowJar {
-    dependsOn(jar)
-    mainSpec.sourcePaths.clear()
-    from(zipTree(jar.archiveFile))
-
-    configurations = [project.configurations.shadowCommon]
-    archiveClassifier = null
-}
-
-modrinth {
-    token = System.getenv("MODRINTH_TOKEN")
-    projectId = "retouch-brush"
-    versionNumber = "${rootProject.mod_version}+${rootProject.minecraft_version}-NeoForge"
-    uploadFile = shadowJar
-    gameVersions = ["${rootProject.minecraft_version}"]
-    loaders = ["neoforge"]
-    dependencies {
-        optional.project("cloth-config")
-    }
-    changelog = "${rootProject.changelog}"
-}
-
-tasks.named('modrinthSyncBody') {
-    group = null
-}
-
-tasks.register('curseForge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
-    group "publishing"
-
-    apiToken = System.getenv("CURSEFORGE_TOKEN")
-
-    def extensions = [
-        org.commonmark.ext.gfm.tables.TablesExtension.create(),
-        org.commonmark.ext.gfm.strikethrough.StrikethroughExtension.create(),
-        org.commonmark.ext.gfm.alerts.AlertsExtension.create()
-    ]
-
-    def parser = org.commonmark.parser.Parser.builder().extensions(extensions).build()
-    def renderer = org.commonmark.renderer.markdown.MarkdownRenderer.builder().extensions(extensions).build()
-    def document = parser.parse("${rootProject.changelog}")
-    def markdown = renderer.render(document)
-
-    def mainFile = upload(1583979, shadowJar)
-    mainFile.displayName = "${rootProject.mod_version}+${rootProject.minecraft_version}-NeoForge"
-    mainFile.changelog = markdown
-    mainFile.changelogType = "markdown"
-    mainFile.releaseType = net.darkhax.curseforgegradle.Constants.RELEASE_TYPE_RELEASE
-    mainFile.addGameVersion("${rootProject.minecraft_version}")
-    mainFile.addEnvironment("Server")
-    mainFile.addModLoader("NeoForge")
-
-    mainFile.addOptional("cloth-config")
-}
+rootProject.registerReleaseTasks(project, [
+    modrinthLoaders       : ['neoforge'],
+    curseForgeLoaders     : ['NeoForge'],
+    modrinthDependencies  : ['9s6osm5g': 'optional'],
+    curseForgeDependencies: [optional: ['cloth-config']],
+])

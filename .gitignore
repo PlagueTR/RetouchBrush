@@ -4,11 +4,12 @@
 build/
 out/
 classes/
-gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
 
-# eclipse
+# fabric & architectury
 
-*.launch
+run/
+.architectury-transformer/debug.log
 
 # idea
 
@@ -17,28 +18,28 @@ gradle/wrapper/gradle-wrapper.jar
 *.ipr
 *.iws
 
-# vscode
+# eclipse
 
-.settings/
-.vscode/
-bin/
 .classpath
 .project
+.settings/
+*.launch
+
+# vscode
+
+.vscode/
+
+# java
+
+bin/
+*.hprof
+*.jfr
+hs_err_*.log
+replay_*.log
 
 # macos
 
 *.DS_Store
+# secrets
 
-# fabric
-
-run/
-
-# java
-
-hs_err_*.log
-replay_*.log
-*.hprof
-*.jfr
-
-# architectury
-.architectury-transformer/debug.log
+.env

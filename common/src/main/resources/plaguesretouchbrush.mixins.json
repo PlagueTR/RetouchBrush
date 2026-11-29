@@ -1,10 +1,9 @@
 {
   "required": true,
   "package": "space.plague.retouchbrush.mixin",
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel": "${mixin_compatibility}",
   "minVersion": "0.8",
-  "client": [
-  ],
+  "client": [],
   "mixins": [
     "MixinServerGamePacketListener"
   ],

@@ -1,0 +1,2 @@
+- Support for Minecraft 26.3
+- Quilt users have to use Quilt 0.30.2-beta.1 or above for the mod to work
