@@ -1,6 +1,6 @@
 # Retouch Brush
 
-[![License](https://img.shields.io/badge/License-MIT%20License-green?style=for-the-badge)](https://raw.githubusercontent.com/PlagueTR/RetouchBrush/refs/heads/architectury26.2/LICENSE)
+[![License](https://img.shields.io/badge/License-MIT%20License-green?style=for-the-badge)](https://raw.githubusercontent.com/PlagueTR/RetouchBrush/refs/heads/main/LICENSE)
 ![Environment](https://img.shields.io/badge/Environment-Server-blue?style=for-the-badge)
 [![Ko-Fi](https://img.shields.io/badge/BUY%20ME%20A%20COFFEE-limegreen?style=for-the-badge&logo=kofi&logoColor=white&logoSize=auto)](https://ko-fi.com/plaguetr)
 
@@ -18,11 +18,11 @@ You can even make a functioning TV using dispensers
 
 Here is a little showcase!
 
-![Player Use](https://raw.githubusercontent.com/PlagueTR/RetouchBrush/architectury26.2/showcase/player_use.gif)
+![Player Use](https://raw.githubusercontent.com/PlagueTR/RetouchBrush/main/showcase/player_use.gif)
 
-![Dispenser Use](https://raw.githubusercontent.com/PlagueTR/RetouchBrush/architectury26.2/showcase/dispenser_use.gif)
+![Dispenser Use](https://raw.githubusercontent.com/PlagueTR/RetouchBrush/main/showcase/dispenser_use.gif)
 
-![Settings](https://raw.githubusercontent.com/PlagueTR/RetouchBrush/architectury26.2/showcase/settings.png)
+![Settings](https://raw.githubusercontent.com/PlagueTR/RetouchBrush/main/showcase/settings.png)
 
 ## ✅ Features
 
