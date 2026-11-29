@@ -33,48 +33,48 @@ public class PaintingCycleUtil {
         Registry<PaintingVariant> registry = level.registryAccess().lookupOrThrow(Registries.PAINTING_VARIANT);
         Holder<PaintingVariant> currentVariant = painting.getVariant();
         PaintingVariant current = currentVariant.value();
-        ResourceKey<PaintingVariant> currentKey = currentVariant.unwrapKey().orElse(null);
 
-        List<Holder<PaintingVariant>> candidates = new ArrayList<>();
-        int currentIndex = -1;
+        List<Holder.Reference<PaintingVariant>> candidates = registry.listElements()
+                .filter(holder -> holder.is(PaintingVariantTags.PLACEABLE)
+                        && (!keepSize || (holder.value().width() == current.width() && holder.value().height() == current.height())))
+                .toList();
 
-        for (Holder.Reference<PaintingVariant> holder : registry.listElements().toList()) {
-            if (!holder.is(PaintingVariantTags.PLACEABLE)) {
-                continue;
-            }
-
-            PaintingVariant variant = holder.value();
-
-            if (keepSize && (variant.width() != current.width() || variant.height() != current.height())) {
-                continue;
-            }
-
-            if (currentIndex < 0 && holder.key().equals(currentKey)) {
-                currentIndex = candidates.size();
-            }
-
-            candidates.add(holder);
+        if (candidates.isEmpty()) {
+            return false;
         }
 
         if (cycleTo == CycleTo.SEQUENTIAL) {
-            int size = candidates.size();
-            for (int step = 1; step <= size; step++) {
-                if (apply(painting, candidates.get(Math.floorMod(currentIndex + step, size)), keepSize)) {
+            ResourceKey<PaintingVariant> currentKey = currentVariant.unwrapKey().orElse(null);
+            int currentIndex = -1;
+            for (int i = 0; i < candidates.size(); i++) {
+                if (candidates.get(i).key().equals(currentKey)) {
+                    currentIndex = i;
+                    break;
+                }
+            }
+
+            for (int step = 1; step <= candidates.size(); step++) {
+                if (apply(painting, candidates.get((currentIndex + step) % candidates.size()), keepSize)) {
                     return true;
                 }
             }
         }
         else if (cycleTo == CycleTo.RANDOM) {
-            candidates.removeIf(holder -> holder.value().equals(current));
+            List<Holder.Reference<PaintingVariant>> otherVariants = new ArrayList<>(candidates.size());
+            for (Holder.Reference<PaintingVariant> holder : candidates) {
+                if (!holder.value().equals(current)) {
+                    otherVariants.add(holder);
+                }
+            }
 
             RandomSource rand = level.getRandom();
-            while (!candidates.isEmpty()) {
-                int randomIndex = rand.nextInt(candidates.size());
-                if (apply(painting, candidates.get(randomIndex), keepSize)) {
+            while (!otherVariants.isEmpty()) {
+                int randomIndex = rand.nextInt(otherVariants.size());
+                if (apply(painting, otherVariants.get(randomIndex), keepSize)) {
                     return true;
                 }
-                candidates.set(randomIndex, candidates.get(candidates.size() - 1));
-                candidates.remove(candidates.size() - 1);
+                otherVariants.set(randomIndex, otherVariants.get(otherVariants.size() - 1));
+                otherVariants.remove(otherVariants.size() - 1);
             }
         }
         else {
