@@ -17,7 +17,7 @@ final class ClientMainNeoForge {
 
         if (ModList.get().isLoaded("cloth_config")) {
             container.registerExtensionPoint(IConfigScreenFactory.class,
-                    (minecraft, parent) -> GeneralOptionsScreen.getConfigBuilder().build());
+                    (minecraft, parent) -> GeneralOptionsScreen.create(parent));
         }
     }
 

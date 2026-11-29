@@ -4,7 +4,7 @@ import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 import space.plague.retouchbrush.Main;
@@ -13,12 +13,12 @@ import space.plague.retouchbrush.util.PaintingCycleUtil;
 
 public class GeneralOptionsScreen {
 
-    public static ConfigBuilder getConfigBuilder() {
+    public static Screen create(Screen parent) {
 
         ModConfig defaults = new ModConfig();
 
         ConfigBuilder builder = ConfigBuilder.create()
-                .setParentScreen(Minecraft.getInstance().gui.screen())
+                .setParentScreen(parent)
                 .setTitle(Component.literal(Main.MOD_NAME + " - General"));
 
         builder.setSavingRunnable(Main::saveConfig);
@@ -88,7 +88,7 @@ public class GeneralOptionsScreen {
 
         builder.transparentBackground();
 
-        return builder;
+        return builder.build();
     }
 
 }
