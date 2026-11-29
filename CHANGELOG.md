@@ -4,3 +4,4 @@
 - The mod now properly loads on servers
 - Fixed a crash when opening the settings through Mod Menu without Cloth Config
 - Dispensers with a brush now keep vanilla behavior when there is no painting in front of them, so they can brush armadillos again and no longer throw the brush out
+- Changing paintings is much faster when the same size option is off, especially with packs that add many paintings
