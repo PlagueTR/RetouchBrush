@@ -18,6 +18,9 @@
     "main": [
       "space.plague.retouchbrush.fabric.MainFabric"
     ],
+    "client": [
+      "space.plague.retouchbrush.fabric.ClientMainFabric"
+    ],
     "modmenu": [
       "space.plague.retouchbrush.fabric.config.gui.ModMenuIntegration"
     ]

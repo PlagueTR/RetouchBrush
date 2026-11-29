@@ -2,11 +2,12 @@ package space.plague.retouchbrush.util;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.PaintingVariantTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.decoration.painting.Painting;
-import net.minecraft.world.entity.decoration.painting.PaintingVariant;
+import net.minecraft.world.entity.decoration.Painting;
+import net.minecraft.world.entity.decoration.PaintingVariant;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -43,9 +44,9 @@ public class PaintingCycleUtil {
                     return variant.width() == currentVariant.value().width() && variant.height() == currentVariant.value().height();
                 }
 
-                painting.setVariant(holder);
+                painting.setComponent(DataComponents.PAINTING_VARIANT, holder);
                 boolean fits = painting.survives();
-                painting.setVariant(currentVariant);
+                painting.setComponent(DataComponents.PAINTING_VARIANT, currentVariant);
 
                 return fits;
             })
@@ -85,7 +86,7 @@ public class PaintingCycleUtil {
             return false;
         }
 
-        painting.setVariant(nextVariant);
+        painting.setComponent(DataComponents.PAINTING_VARIANT, nextVariant);
 
         return true;
     }
