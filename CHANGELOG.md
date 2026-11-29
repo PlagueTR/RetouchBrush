@@ -1,2 +1,5 @@
-- Support for Minecraft 26.3
-- Quilt users have to use Quilt 0.30.2-beta.1 or above for the mod to work
+- Validate player reach for painting interactions
+- Players in adventure mode or inside spawn protection can no longer change paintings
+- Added arm swing animation when using the brush on paintings
+- The mod now properly loads on servers
+- Fixed a crash when opening the settings through Mod Menu without Cloth Config

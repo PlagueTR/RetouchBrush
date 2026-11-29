@@ -38,6 +38,10 @@ public abstract class MixinPlayer {
             return;
         }
 
+        if (!player.mayBuild() || !player.level().mayInteract(player, painting.blockPosition())) {
+            return;
+        }
+
         PaintingCycleUtil.CycleTo mode;
         try {
             mode = PaintingCycleUtil.CycleTo.valueOf(config.getCycleToUse());
