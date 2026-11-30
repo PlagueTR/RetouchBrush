@@ -1,4 +1,4 @@
-- Support for Minecraft 26.1
+- Support for Minecraft 26.1.1
 - Validate player reach for painting interactions
 - Players in adventure mode or inside spawn protection can no longer change paintings
 - Added arm swing animation when using the brush on paintings
