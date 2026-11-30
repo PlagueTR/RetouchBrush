@@ -1,4 +1,5 @@
-- Support for Minecraft 1.21.4
+- Support for Minecraft 1.21.5
+- Added Forge support
 - Validate player reach for painting interactions
 - Players in adventure mode or inside spawn protection can no longer change paintings
 - Added arm swing animation when using the brush on paintings
