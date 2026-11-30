@@ -1,4 +1,4 @@
-- Support for Minecraft 1.21.8
+- Support for Minecraft 1.21.9
 - Added Forge support
 - Validate player reach for painting interactions
 - Players in adventure mode or inside spawn protection can no longer change paintings
