@@ -1,8 +1,1 @@
-- Support for Minecraft 26.3
-- Validate player reach for painting interactions
-- Players in adventure mode or inside spawn protection can no longer change paintings
-- Added arm swing animation when using the brush on paintings
-- The mod now properly loads on servers
-- Fixed a crash when opening the settings through Mod Menu without Cloth Config
-- Dispensers with a brush now keep vanilla behavior when there is no painting in front of them, so they can brush armadillos again and no longer throw the brush out
-- Changing paintings is much faster when the same size option is off, especially with packs that add many paintings
+- Support for Minecraft 26.4

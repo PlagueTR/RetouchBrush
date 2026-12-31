@@ -17,7 +17,7 @@ import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import space.plague.retouchbrush.Main;
 import space.plague.retouchbrush.config.ModConfig;
-import space.plague.retouchbrush.mixin.DispenserBlockAccessor;
+import space.plague.retouchbrush.mixin.MixinDispenserBlock;
 import space.plague.retouchbrush.util.PaintingCycleUtil;
 
 import java.util.List;
@@ -26,7 +26,7 @@ public class DispenserBehavior {
 
     public static void register() {
 
-        DispenseItemBehavior registered = DispenserBlockAccessor.retouchbrush$getDispenserRegistry().get(Items.BRUSH);
+        DispenseItemBehavior registered = MixinDispenserBlock.retouchbrush$getDispenserRegistry().get(Items.BRUSH);
         DispenseItemBehavior previous = registered != null ? registered : new DefaultDispenseItemBehavior();
 
         OptionalDispenseItemBehavior cycled = new OptionalDispenseItemBehavior() {
