@@ -1,1 +1,1 @@
-- Support for Minecraft 26.4
+- Support for Minecraft 26.4.1
